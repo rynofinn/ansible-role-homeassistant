@@ -38,6 +38,7 @@
   ansible.builtin.get_url:
     url: "https://github.com/dahlb/ha_carrier/archive/refs/tags/{{ ha_carrier_version }}.zip"
     dest: /tmp/ha_carrier.zip
+  when: not ansible_check_mode
   tags: carrier
 
 - name: Unpack ha_carrier
@@ -45,6 +46,7 @@
     src: /tmp/ha_carrier.zip
     dest: /tmp/
     remote_src: true
+  when: not ansible_check_mode
   tags: carrier
 
 - name: Deploy ha_carrier custom component
@@ -55,6 +57,7 @@
     group: homeassistant
     remote_src: true
   tags: carrier
+  when: not ansible_check_mode
   notify: Restart Home Assistant
 
 - name: Install carrier-api into HA virtualenv
